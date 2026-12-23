@@ -76,14 +76,17 @@ button{font:inherit;cursor:pointer;border:0}
       <p class="greet gold ink" id="greet">켜 주신 이 불빛이
 당신의 집에도 오래 머물기를 바랍니다.</p>
       <p class="sign gold ink" id="sign">한국AI교육협회 회장 최진이</p>
-      <button class="go" id="go">이름과 문구 넣어 보내기</button>
+      <button class="go" id="go">이름과 문구를 넣어 다른 사람에게 보내기</button>
       <p class="by">카드제공 한국AI교육협회</p>
     </div>
   </div>
 </main>
 
 <style>
-.wrap{background:radial-gradient(120% 90% at 50% 0,#5c0d17,#2c070b 60%,var(--deep));border-top:1px solid #f3c75f88}
+.wrap{min-height:100vh;min-height:100svh;background:radial-gradient(120% 90% at 50% 0,#5c0d17,#2c070b 60%,var(--deep))}
+[hidden]{display:none!important}
+.back{min-height:48px;padding:0 4px;background:none;color:var(--pale);text-decoration:underline;text-underline-offset:6px}
+.shown .ink{animation:none!important;-webkit-mask:none;mask:none}.shown .go,.shown .by{animation:none!important}
 .send{padding:clamp(40px,7vw,76px) max(20px,5vw);display:grid;gap:20px;max-width:560px;margin:auto}
 .send h2{font-size:clamp(42px,11vw,54px)}
 label{display:block;margin-bottom:16px}
@@ -96,10 +99,11 @@ textarea{min-height:116px;resize:vertical;line-height:1.6}
 #msg{min-height:1.7em;margin:12px 0 0}
 #out{font-size:15px}
 </style>
-<div class="wrap">
+<div class="wrap" id="page2" hidden>
 <section class="send" id="send">
   <div>
-    <h2>이 불빛을 전해 주세요</h2>
+    <button class="back" id="back" type="button">카드로 돌아가기</button>
+    <h2 id="h2" tabindex="-1" style="outline:none">이 불빛을 전해 주세요</h2>
     <p id="preview"></p>
     <p>이름은 적으신 그대로 들어갑니다. ‘님께’나 ‘드림’도 원하실 때만 함께 적어 주세요.</p>
     <p>이름과 문구는 카드 링크 안에 담깁니다. 링크를 받은 사람은 누구나 볼 수 있으니 연락처 같은 개인정보는 적지 말아 주세요.</p>
@@ -263,7 +267,13 @@ const light=i=>{
 };
 hs.forEach((h,i)=>h.addEventListener('click',()=>light(i)));
 $('all').addEventListener('click',()=>hs.forEach((h,i)=>setTimeout(()=>light(i),i*240)));
-$('go').addEventListener('click',()=>{$('send').scrollIntoView({behavior:still?'auto':'smooth'});$('to').focus({preventScroll:true})});
+// 보내기 화면은 카드의 버튼을 눌렀을 때만 나오고, 휴대폰의 뒤로 가기로도 카드에 돌아온다
+const view=form=>{if(form)card.classList.add('shown');card.hidden=form;$('page2').hidden=!form;scrollTo(0,0);if(form)$('h2').focus({preventScroll:true})};
+let pushed=false;
+$('go').addEventListener('click',()=>{view(true);try{history.pushState({form:1},'');pushed=true}catch{}});
+$('back').addEventListener('click',()=>{if(pushed)history.back();view(false)});
+addEventListener('popstate',e=>{const f=!!e.state?.form;pushed=f;view(f)});
+try{if(history.state?.form)history.replaceState(null,'')}catch{}
 // 받은 링크의 이름을 카드에 넣고, 보내기 칸은 비워 둔다
 $('to').value=clean(q.get('to'),20);$('me').value=clean(q.get('from'),20);$('txt').value=lines(q.get('msg'));names();
 if(q.size){$('to').value=$('me').value=$('txt').value='';$('num').textContent='0/100'}
