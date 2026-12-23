@@ -125,6 +125,12 @@ textarea{min-height:116px;resize:vertical;line-height:1.6}
 const $=i=>document.getElementById(i), hs=[...document.querySelectorAll('.orn')], q=new URLSearchParams(location.search);
 const clean=(s,n=12)=>(s||'').replace(/\s+/g,' ').trim().slice(0,n);
 const lines=s=>(s||'').replace(/\r/g,'').replace(/[^\S\n]+/g,' ').replace(/\n{2,}/g,'\n').trim().slice(0,100).split('\n').slice(0,5).join('\n');
+// 짧은 링크: 자주 쓰는 글자는 1~2자로 줄여 적는다. 이미 보낸 링크가 깨지므로 아래 글자표의 순서를 바꾸지 말 것
+const TAB=" \u0001.다\n니하이가!사님시는고한기해합께에,의요도과를세리일로으복스수은을장안지나성모습회~교랑함많올새평길서림아탄뜻보정어여마데오있내원신국되027동생소드그진말화러분선인들자연바건게운대행두크라감받든집최AI강루늘권따목메절축육망셨협만랍혜맙쁨빕제면주전부거했상구었야우적것위와무할트미문중공까비간없조저입개터유계치월같경년때실음관용BCDEFGHJKLMNOPQRSTUVWXYZ더명학네영당작좋방려않래발된\"#&'()*+-/1345689:;?@^abcdefghijklmnopqrstuvwxyz·‘’“”…★☆♡♥❤ㅋㅎㅜㅠ단재며각금람남물알차등통번르던타후프겠체식히너산역버임호포예결반잘심속업본레파직디처런카못노았군배매출양표피살현른법달난민설였형또불력키천걸날울테싶청종언약애코점워토추준질외근태참격렇름친초온린록료편능열판별맞변머티항필왜술누확느특먹줄씨럼브급란돌박증송손뭐죽독죠좀즈론활막찾존곳될순환페품투얼향냐석봐및잡병광왔혼담져엔족볼짜글령책플녀완승베립총갈쪽색백악북접앞긴커험끝쓰빠블류범침됐검힘응김황희눈엄냥벌련창억움패겨클졌충뒤채릴케째왕첫견놓규츠취렸끼션슨답럽뉴삼퍼폭획락써착찰큰돼팀잠밀닌돈량극봤쳐택랜뿐밤귀몇몰넘먼떤십놀쟁둘났줘떻허셔죄밖철얘쿠떠램캐갖굴갔탈듯혹높몸잖슬센곡널켜링싸빨싫측릭웃갑홍농틀떨골쉬넷념득탁맛혀팔찬홈꺼깨녕꾸례휴효벽듣폰풀얻찮징엘뭔찍논짓괜익텐믿암욕읽큼맨꿈즐꼭웨쇼넣벤붙콘봉풍숨팅숙솔층앨염델궁컴멋슈액척괴압맡밝겁률템폐곤앙빈덕됩율뮤싱딸잔렌옷뛰겼끌빌헤콜텔삶빛컬퇴흥랐헌냈쳤객칠혁훈엇좌롭씀컨즘즉멀씩맥턴늦꽃롯낮칭웠룹팬젠낸쉽털놈혈픽럴킹벨닥킨쁜딱핵낌빼걱균똑웹줬촬짐킬흔퓨몬쁘앉칼곧쓸홀땅샤뷰캠쯤칙앤므픈섹끔잊졸옥짝푸닐튼랙밥딩낼략녹옆녁즌핑흐폴랬벗깐탕맘잃쩌섬뭘뜨탑춘슴멤탐깊튜꼬켰밌윤묻켓촌휘렉콩쥐됨끄셀겸틴섭렴슷섯촉찌뇌납혔핀닉껴럭넌릿롤욱닝낙뷔쓴컵셋짧톤랄춰렵떡잭춤쇄둥빅윈젊힌젝옛멘큐흘멍밍맹잇닙땐렀앱봄흡쌍값겪칸셜듀묘빙씬끊펜융뢰옮틱밴갤겐둔흑깔랫둑밑텍헬왼낫첨냄뀌샘댄뻔멸덜챙엉닫잉삭힐몽롱굉젤냉넓썼꽤숲걷덩떼톡훨샵엑뽑훌봅웅쿄꾼랭뿌딜옵셈튀쏘혐멜룸팩팝낳딘챔싼빵믹봇묵핸붕폼덴콤멈깜앗덤륭쌓끈펴켄꼴윌샌쩔엽딴엠븐쾌돕랩숫놔륙헨덮깝룩캔듬렬탓꿔굳닷곱펼쿨낭롬읍뒷톱뻐맺뱅줌끗괄묶흰뇨걔캘컷퀴얀짱꿀곁댓띠뱀눌옹픔렛룰룬톰껏쫓닮쟤닭닿똥젖햇릎넥셉틸뚫낄빗쌀꼈잎윙숭릉쏟멕캡벼쇠씻눔첩릇탠붉닛눠엿섰핫띄흠뤄겹꼽곰룡놨탱잤뚜깃윗섞굿밟삽돔늑좁옳긍햄툰닦틈벅듭낯펀녔낀갱둠뼈뚱흉앵좆꽉빚셰곽왠헛샀쥬웬펙펠넬퀘칩팡퀸릅톨땀갓렘킷팽줍콧쭉팁맑밸둬낚턱쉐킴냅찢겟엣썩뒀흙꼼힙샷횡몫컸켈홉쉴푼궤팟늙됬껍웰텀뚝꿨빡볍뽀캄뉘쏴쨌콕풋펌깥맵훔밭덧넨딕쎄꽂촛",A62='0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
+const pack=a=>[...a.join('\x01')].map(ch=>{const i=TAB.indexOf(ch),d=n=>A62[n];if(i>=0&&i<43)return d(i);if(i>=43)return d(43+Math.floor((i-43)/62))+d((i-43)%62);const c=ch.codePointAt(0);return 'z'+d(Math.floor(c/3844))+d(Math.floor(c/62)%62)+d(c%62)}).join('');
+const unpack=s=>{let o='';for(let i=0;i<s.length;){const v=j=>{const n=A62.indexOf(s[j]);if(j>=s.length||n<0)throw 0;return n},a=v(i);if(a<43){o+=TAB[a];i++}else if(a<61){o+=TAB[43+(a-43)*62+v(i+1)];i+=2}else{o+=String.fromCodePoint(v(i+1)*3844+v(i+2)*62+v(i+3));i+=4}}return o.split('\x01')};
+const got={to:q.get('to'),from:q.get('from'),msg:q.get('msg')};
+if(q.get('c'))try{[got.to,got.from,got.msg]=unpack(q.get('c'))}catch{}
 const embedded=window.self!==window.top||location.protocol==='file:';
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
@@ -275,8 +281,8 @@ $('back').addEventListener('click',()=>{if(pushed)history.back();view(false)});
 addEventListener('popstate',e=>{const f=!!e.state?.form;pushed=f;view(f)});
 try{if(history.state?.form)history.replaceState(null,'')}catch{}
 // 받은 링크의 이름을 카드에 넣고, 보내기 칸은 비워 둔다
-$('to').value=clean(q.get('to'),20);$('me').value=clean(q.get('from'),20);$('txt').value=lines(q.get('msg'));names();
-if(q.size){$('to').value=$('me').value=$('txt').value='';$('num').textContent='0/100'}
+$('to').value=clean(got.to,20);$('me').value=clean(got.from,20);$('txt').value=lines(got.msg);names();
+if(location.search){$('to').value=$('me').value=$('txt').value='';$('num').textContent='0/100'}
 ['to','me','txt'].forEach(i=>$(i).addEventListener('input',names));
 $('f').addEventListener('submit',async e=>{
   e.preventDefault();
@@ -287,8 +293,7 @@ $('f').addEventListener('submit',async e=>{
   let text;
   if(embedded)text='메리 크리스마스\n'+greet+(sign?'\n'+sign:'')+'\n카드제공 한국AI교육협회';
   else{
-    const p=new URLSearchParams({to});if(me)p.set('from',me);if(txt)p.set('msg',txt);
-    text=location.origin+location.pathname+'?'+p;
+    text=location.origin+'/?c='+pack([to,me,txt]);
     if(navigator.share){try{await navigator.share({title,url:text});$('msg').textContent='공유 창을 열었습니다.';return}catch(x){if(x.name==='AbortError')return}}
   }
   $('out').value=text;
